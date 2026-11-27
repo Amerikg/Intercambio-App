@@ -196,6 +196,32 @@ function renderRoster() {
   });
 }
 
+function linkifyText(text) {
+  const urlRegex = /(https?:\/\/[^\s]+)/gi;
+  const fragment = document.createDocumentFragment();
+  let lastIndex = 0;
+  let match;
+
+  while ((match = urlRegex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      fragment.append(text.substring(lastIndex, match.index));
+    }
+    const link = document.createElement("a");
+    link.href = match[1];
+    link.textContent = match[1];
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    fragment.append(link);
+    lastIndex = urlRegex.lastIndex;
+  }
+
+  if (lastIndex < text.length) {
+    fragment.append(text.substring(lastIndex));
+  }
+
+  return fragment.childNodes.length > 0 ? fragment : null;
+}
+
 function renderWishlists() {
   el.wishlistBoard.replaceChildren();
   participants
@@ -215,7 +241,17 @@ function renderWishlists() {
         const heading = document.createElement("h4");
         heading.textContent = label;
         const content = document.createElement("p");
-        content.textContent = text?.trim() || "Todavía no agregó ideas.";
+        const trimmedText = text?.trim();
+        if (!trimmedText) {
+          content.textContent = "Todavía no agregó ideas.";
+        } else {
+          const linkified = linkifyText(trimmedText);
+          if (linkified) {
+            content.append(linkified);
+          } else {
+            content.textContent = trimmedText;
+          }
+        }
         card.append(heading, content);
       });
       el.wishlistBoard.append(card);
