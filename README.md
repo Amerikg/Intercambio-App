@@ -8,7 +8,7 @@ Aplicación web responsiva para confirmar asistencia, compartir gustos y listas 
 - Acceso con código de verificación enviado al correo. Cada cuenta se vincula a un solo integrante.
 - Confirmación de asistencia y de que la lista está completa, con fecha límite del **23 de noviembre de 2026 a las 23:59, hora de Ciudad de México**.
 - Botón **No estoy / pedir vinculación** para solicitar que el administrador agregue o vincule a un integrante.
-- Tablero compartido de gustos e ideas de regalo.
+- Tablero compartido de gustos e ideas de regalo; los enlaces que empiezan con `http://` o `https://` se pueden abrir.
 - Sorteo único, autorizado por administración, sin autoasignaciones ni parejas de la misma subfamilia.
 - Administración de la lista, solicitudes, confirmaciones, quién ya consultó su resultado y resultados completos.
 

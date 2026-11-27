@@ -197,7 +197,7 @@ function renderRoster() {
 }
 
 function linkifyText(text) {
-  const urlRegex = /(https?:\/\/[^\s]+)/gi;
+  const urlRegex = /https?:\/\/[^\s<>"']+/gi;
   const fragment = document.createDocumentFragment();
   let lastIndex = 0;
   let match;
@@ -206,13 +206,22 @@ function linkifyText(text) {
     if (match.index > lastIndex) {
       fragment.append(text.substring(lastIndex, match.index));
     }
+    let url = match[0].replace(/[.,!?;:]+$/, "");
+    while (url.endsWith(")") && (url.match(/\)/g) || []).length > (url.match(/\(/g) || []).length) {
+      url = url.slice(0, -1);
+    }
+    if (!url || !/^https?:\/\/[^/.:?#\s]+/i.test(url)) {
+      fragment.append(match[0]);
+      lastIndex = urlRegex.lastIndex;
+      continue;
+    }
     const link = document.createElement("a");
-    link.href = match[1];
-    link.textContent = match[1];
+    link.href = url;
+    link.textContent = url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     fragment.append(link);
-    lastIndex = urlRegex.lastIndex;
+    lastIndex = match.index + url.length;
   }
 
   if (lastIndex < text.length) {
